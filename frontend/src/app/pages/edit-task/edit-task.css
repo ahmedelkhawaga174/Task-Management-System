@@ -1,0 +1,337 @@
+/* ===========================
+   PAGE
+=========================== */
+
+.edit-container{
+
+    min-height:calc(100vh - 72px);
+
+    background:#10343b;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.edit-card{
+
+    width:900px;
+
+    background:#0d2026;
+
+    border-radius:24px;
+
+    padding:40px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+
+    transition:.3s;
+
+}
+
+.edit-card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+}
+
+.header-icon{
+
+    color:#59d8ef;
+
+    width:60px;
+
+    height:60px;
+
+    font-size:60px;
+
+}
+
+.header h1{
+
+    color:white;
+
+    font-size:36px;
+
+    margin:15px 0 10px;
+
+}
+
+.header p{
+
+    color:#a9c1c8;
+
+    font-size:15px;
+
+}
+
+/* ===========================
+   FORM
+=========================== */
+
+mat-form-field{
+
+    width:100%;
+
+    margin-bottom:20px;
+
+}
+
+textarea{
+
+    min-height:120px;
+
+}
+
+/* Material Theme */
+
+.mat-mdc-text-field-wrapper{
+
+    background:#18343b !important;
+
+    border-radius:14px !important;
+
+}
+
+.mat-mdc-input-element{
+
+    color:white !important;
+
+}
+
+.mat-mdc-select-value-text{
+
+    color:white !important;
+
+}
+
+.mat-mdc-floating-label{
+
+    color:#dce9ed !important;
+
+}
+
+.mat-mdc-select-arrow{
+
+    color:#59d8ef !important;
+
+}
+
+.mdc-notched-outline__leading,
+.mdc-notched-outline__notch,
+.mdc-notched-outline__trailing{
+
+    border-color:rgba(255,255,255,.15)!important;
+
+}
+
+.mat-mdc-form-field.mat-focused
+.mdc-notched-outline__leading,
+
+.mat-mdc-form-field.mat-focused
+.mdc-notched-outline__notch,
+
+.mat-mdc-form-field.mat-focused
+.mdc-notched-outline__trailing{
+
+    border-color:#59d8ef!important;
+
+}
+
+/* ===========================
+   TWO COLUMN LAYOUT
+=========================== */
+
+.row{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.row mat-form-field{
+
+    flex:1;
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.buttons{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:30px;
+
+}
+
+.action-buttons{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+.save-btn{
+
+    background:#59d8ef !important;
+
+    color:#10343b !important;
+
+    font-weight:600;
+
+    border-radius:30px !important;
+
+    transition:.25s;
+
+}
+
+.save-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(89,216,239,.35);
+
+}
+
+.back-btn{
+
+    color:#59d8ef !important;
+
+    font-weight:600;
+
+}
+
+.back-btn:hover{
+
+    background:rgba(89,216,239,.08);
+
+}
+
+button[mat-stroked-button]{
+
+    border-radius:30px !important;
+
+    color:#59d8ef !important;
+
+    border-color:#59d8ef !important;
+
+}
+
+button[mat-stroked-button]:hover{
+
+    background:rgba(89,216,239,.08);
+
+}
+
+/* Prefix Icons */
+
+mat-form-field mat-icon[matPrefix]{
+
+    color:#59d8ef !important;
+
+    margin-right:12px;
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+    .edit-card{
+
+        width:100%;
+
+        padding:25px;
+
+    }
+
+    .row{
+
+        flex-direction:column;
+
+        gap:0;
+
+    }
+
+    .buttons{
+
+        flex-direction:column;
+
+        gap:20px;
+
+        align-items:stretch;
+
+    }
+
+    .action-buttons{
+
+        width:100%;
+
+        display:flex;
+
+        justify-content:space-between;
+
+    }
+
+}.delete-btn{
+
+     background:#ff5d5d !important;
+
+     color:white !important;
+
+     border-radius:30px !important;
+
+     font-weight:600;
+
+     transition:.25s;
+
+ }
+
+ .delete-btn:hover{
+
+     background:#ff4343 !important;
+
+     transform:translateY(-2px);
+
+     box-shadow:0 10px 25px rgba(255,93,93,.35);
+
+ }.delete-btn:hover {
+      background: #e53935 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255, 82, 82, .35);
+  }
+.back-btn:hover {
+    text-decoration: underline;
+}

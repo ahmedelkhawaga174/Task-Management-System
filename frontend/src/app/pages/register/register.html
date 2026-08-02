@@ -1,0 +1,108 @@
+<div class="register-page">
+
+  <div class="register-card">
+
+    <div class="brand">
+
+      <mat-icon class="brand-icon">person_add</mat-icon>
+
+      <h1>Taskify</h1>
+
+      <p>Create your account</p>
+
+    </div>
+
+    <form
+      [formGroup]="registerForm"
+      (ngSubmit)="register()">
+
+      <!-- Username -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-icon matPrefix>person</mat-icon>
+
+        <input
+          matInput
+          placeholder="Username"
+          formControlName="username">
+
+      </mat-form-field>
+
+      <!-- Email -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-icon matPrefix>email</mat-icon>
+
+        <input
+          matInput
+          type="email"
+          placeholder="Email"
+          formControlName="email">
+
+      </mat-form-field>
+
+      <!-- Password -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-icon matPrefix>lock</mat-icon>
+
+        <input
+          matInput
+          type="password"
+          placeholder="Password"
+          formControlName="password">
+
+      </mat-form-field>
+
+      <!-- Confirm Password -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-icon matPrefix>lock_reset</mat-icon>
+
+        <input
+          matInput
+          type="password"
+          placeholder="Confirm Password"
+          formControlName="confirmPassword">
+
+      </mat-form-field>
+
+      <!-- Register -->
+
+      <button
+        mat-raised-button
+        class="register-main-btn"
+        type="submit"
+        [disabled]="registerForm.invalid">
+
+        REGISTER
+
+      </button>
+
+      <div class="divider">
+
+        Already have an account?
+
+      </div>
+
+      <!-- Login -->
+
+      <button
+        mat-stroked-button
+        class="login-btn-outline"
+        type="button"
+        routerLink="/login">
+
+        LOGIN
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

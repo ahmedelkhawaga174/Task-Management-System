@@ -1,0 +1,35 @@
+<mat-toolbar class="navbar">
+
+  <div class="logo" routerLink="/dashboard">
+
+    <mat-icon>task_alt</mat-icon>
+
+    <span>Taskify</span>
+
+  </div>
+
+  <span class="spacer"></span>
+
+  <a mat-button routerLink="/dashboard" routerLinkActive="active-link">
+    <mat-icon>dashboard</mat-icon>
+    Dashboard
+  </a>
+
+  <a mat-button routerLink="/tasks" routerLinkActive="active-link">
+    <mat-icon>task</mat-icon>
+    Tasks
+  </a>
+
+
+  <button
+    mat-raised-button
+    color="primary"
+    class="logout-btn"
+    (click)="logout()">
+
+    <mat-icon>logout</mat-icon>
+    Logout
+
+  </button>
+
+</mat-toolbar>

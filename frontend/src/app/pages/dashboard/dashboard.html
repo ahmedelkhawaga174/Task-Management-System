@@ -1,0 +1,159 @@
+<app-navbar></app-navbar>
+
+<div class="dashboard-container">
+
+  <!-- Header -->
+
+  <div class="dashboard-header">
+
+    <div>
+
+      <h1>Welcome Back, {{ username }} 👋</h1>
+
+      <p>Here's an overview of your tasks.</p>
+
+    </div>
+
+    <button
+      mat-raised-button
+      class="new-task-btn"
+      routerLink="/create-task">
+
+      <mat-icon>add</mat-icon>
+
+      New Task
+
+    </button>
+
+  </div>
+
+  <!-- Statistics -->
+
+  <div class="stats">
+
+    <div class="stat-card">
+
+      <mat-icon>assignment</mat-icon>
+
+      <h2>{{ totalTasks }}</h2>
+
+      <p>Total Tasks</p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <mat-icon>check_circle</mat-icon>
+
+      <h2>{{ completedTasks }}</h2>
+
+      <p>Completed</p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <mat-icon>schedule</mat-icon>
+
+      <h2>{{ todoTasks }}</h2>
+
+      <p>Todo</p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <mat-icon>autorenew</mat-icon>
+
+      <h2>{{ inProgressTasks }}</h2>
+
+      <p>In Progress</p>
+
+    </div>
+
+  </div>
+
+  <!-- Recent Tasks -->
+
+  <section class="recent-tasks">
+
+    <div class="section-header">
+
+      <h2>Recent Tasks</h2>
+
+      <button
+        mat-button
+        routerLink="/tasks">
+
+        View All
+
+      </button>
+
+    </div>
+
+    <div class="task-list">
+
+      <div
+        class="task-item"
+        *ngFor="let task of recentTasks"
+        [routerLink]="['/edit-task', task.id]">
+
+        <div class="task-left">
+
+          <mat-icon
+            [class.completed]="task.status === 'DONE'"
+            [class.pending]="task.status !== 'DONE'">
+
+            {{ task.status === 'DONE'
+            ? 'check_circle'
+            : 'radio_button_unchecked' }}
+
+          </mat-icon>
+
+          <div>
+
+            <h3>{{ task.title }}</h3>
+
+            <p>{{ task.status }}</p>
+
+          </div>
+
+        </div>
+
+        <span
+          class="priority"
+          [class.high]="task.priority === 'HIGH'"
+          [class.medium]="task.priority === 'MEDIUM'"
+          [class.low]="task.priority === 'LOW'">
+
+          {{ task.priority }}
+
+        </span>
+
+      </div>
+
+      <div
+        *ngIf="recentTasks.length === 0"
+        class="task-item">
+
+        <div class="task-left">
+
+          <mat-icon>info</mat-icon>
+
+          <div>
+
+            <h3>No Tasks Yet</h3>
+
+            <p>Create your first task to see it here.</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

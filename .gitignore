@@ -1,0 +1,22 @@
+# IntelliJ
+.idea/
+**/.idea/
+*.iml
+
+# Maven
+**/target/
+
+# Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/

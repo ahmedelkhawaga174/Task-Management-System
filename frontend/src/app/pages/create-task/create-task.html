@@ -1,0 +1,163 @@
+<app-navbar></app-navbar>
+
+<div class="create-container">
+
+  <div class="create-card">
+
+    <div class="header">
+
+      <mat-icon class="header-icon">add_task</mat-icon>
+
+      <h1>Create New Task</h1>
+
+      <p>Fill in the details below</p>
+
+    </div>
+
+    <form [formGroup]="taskForm" (ngSubmit)="createTask()">
+
+      <!-- Title -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-icon matPrefix>assignment</mat-icon>
+
+        <mat-label>Task Title</mat-label>
+
+        <input
+          matInput
+          formControlName="title">
+
+      </mat-form-field>
+
+      <!-- Description -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-icon matPrefix>description</mat-icon>
+
+        <mat-label>Description</mat-label>
+
+        <textarea
+          matInput
+          rows="5"
+          formControlName="description">
+        </textarea>
+
+      </mat-form-field>
+
+      <!-- Priority + Status -->
+
+      <div class="row">
+
+        <mat-form-field appearance="outline">
+
+          <mat-icon matPrefix>flag</mat-icon>
+
+          <mat-label>Priority</mat-label>
+
+          <mat-select formControlName="priority">
+
+            <mat-option value="HIGH">High</mat-option>
+
+            <mat-option value="MEDIUM">Medium</mat-option>
+
+            <mat-option value="LOW">Low</mat-option>
+
+          </mat-select>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-icon matPrefix>task_alt</mat-icon>
+
+          <mat-label>Status</mat-label>
+
+          <mat-select formControlName="status">
+
+            <mat-option value="TODO">Pending</mat-option>
+
+            <mat-option value="IN_PROGRESS">In Progress</mat-option>
+
+            <mat-option value="DONE">Completed</mat-option>
+
+          </mat-select>
+
+        </mat-form-field>
+
+      </div>
+
+      <!-- Due Date -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-icon matPrefix>event</mat-icon>
+
+        <mat-label>Due Date (Optional)</mat-label>
+
+        <input
+          matInput
+          [matDatepicker]="picker"
+          formControlName="dueDate">
+
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="picker">
+        </mat-datepicker-toggle>
+
+        <mat-datepicker #picker></mat-datepicker>
+
+      </mat-form-field>
+
+      <!-- Buttons -->
+
+      <div class="buttons">
+
+        <button
+          mat-button
+          type="button"
+          class="back-btn"
+          routerLink="/tasks">
+
+          <mat-icon>arrow_back</mat-icon>
+
+          Back to Tasks
+
+        </button>
+
+        <div class="action-buttons">
+
+          <button
+            mat-stroked-button
+            type="button"
+            class="back-btn"
+            routerLink="/tasks">
+
+            <mat-icon>close</mat-icon>
+
+            Cancel
+
+          </button>
+
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            class="create-btn">
+
+            <mat-icon>add_circle</mat-icon>
+
+            Create Task
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

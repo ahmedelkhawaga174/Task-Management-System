@@ -1,0 +1,86 @@
+.navbar{
+
+    background:#0d2026;
+
+    color:white;
+
+    height:72px;
+
+    padding:0 40px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    cursor:pointer;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:#59d8ef;
+}
+
+.logo mat-icon{
+
+    font-size:34px;
+
+    width:34px;
+
+    height:34px;
+}
+
+.spacer{
+
+    flex:1;
+}
+
+a{
+
+    color:white;
+
+    margin-right:12px;
+
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+a:hover{
+
+    color:#59d8ef;
+}
+
+.active{
+
+    color:#59d8ef;
+
+    font-weight:600;
+}
+
+button{
+
+    margin-left:15px;
+
+    border-radius:30px;
+}
+.navbar a{
+    color:#d7e7eb;
+    opacity:.8;
+}
+
+.navbar a:hover{
+    color:#59d8ef;
+    opacity:1;
+}
+
+.active-link{
+    color:#59d8ef !important;
+}

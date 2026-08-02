@@ -1,0 +1,163 @@
+<app-navbar></app-navbar>
+
+<div class="task-container">
+
+  <!-- Header -->
+
+  <div class="page-header">
+
+    <h1>My Tasks</h1>
+
+    <button
+      mat-raised-button
+      class="create-btn"
+      routerLink="/create-task">
+
+      <mat-icon>add</mat-icon>
+      Create Task
+
+    </button>
+
+  </div>
+
+  <!-- Search & Filter -->
+
+  <div class="toolbar">
+
+    <mat-form-field appearance="outline">
+
+      <mat-label>Search Tasks</mat-label>
+
+      <input
+        matInput
+        placeholder="Search Tasks"
+        [(ngModel)]="searchText">
+
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+
+      <mat-label>Status</mat-label>
+
+      <mat-select [(ngModel)]="selectedStatus">
+
+        <mat-option value="ALL">All</mat-option>
+
+        <mat-option value="TODO">Pending</mat-option>
+
+        <mat-option value="IN_PROGRESS">In Progress</mat-option>
+
+        <mat-option value="DONE">Completed</mat-option>
+
+      </mat-select>
+
+    </mat-form-field>
+
+  </div>
+
+  <!-- Tasks Table -->
+
+  <table class="task-table">
+
+    <thead>
+
+    <tr>
+
+      <th>Title</th>
+      <th>Priority</th>
+      <th>Status</th>
+      <th>Actions</th>
+
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    <tr *ngFor="let task of filteredTasks">
+
+      <!-- Click title to open task details (Edit page) -->
+      <td>
+
+        <a
+          [routerLink]="['/edit-task', task.id]"
+          style="
+              cursor:pointer;
+              color:inherit;
+              text-decoration:none;
+              font-weight:600;
+            ">
+
+          {{ task.title }}
+
+        </a>
+
+      </td>
+
+      <td>
+
+          <span
+            class="priority"
+            [ngClass]="task.priority.toLowerCase()">
+
+            {{ task.priority }}
+
+          </span>
+
+      </td>
+
+      <td>
+
+          <span
+            class="status"
+            [ngClass]="task.status.toLowerCase()">
+
+            {{ task.status }}
+
+          </span>
+
+      </td>
+
+      <td>
+
+        <!-- Edit -->
+
+        <button
+          mat-icon-button
+          color="primary"
+          [routerLink]="['/edit-task', task.id]">
+
+          <mat-icon>edit</mat-icon>
+
+        </button>
+
+        <!-- Delete -->
+
+        <button
+          mat-icon-button
+          class="delete-btn"
+          (click)="deleteTask(task.id!)">
+
+          <mat-icon>delete</mat-icon>
+
+        </button>
+
+      </td>
+
+    </tr>
+
+    <tr *ngIf="filteredTasks.length === 0">
+
+      <td colspan="4" style="text-align:center; padding:30px;">
+
+        No tasks found.
+
+      </td>
+
+    </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
