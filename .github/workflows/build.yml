@@ -31,8 +31,11 @@ jobs:
           java-version: 21
           cache: maven
 
+      - name: Make Maven Wrapper Executable
+        run: chmod +x mvnw
+
       - name: Build Backend
-      run: mvnw clean package -DskipTests
+        run: ./mvnw clean package -DskipTests
 
   frontend:
     runs-on: ubuntu-latest
