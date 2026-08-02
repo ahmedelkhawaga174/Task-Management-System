@@ -1,8 +1,8 @@
 # 📋 Task Management System
 
-A full-stack Task Management System built with **Spring Boot**, **Angular**, **PostgreSQL**, **JWT Authentication**, **Docker**, and **BDD Testing (Cucumber)**.
+A full-stack **Task Management System** built with **Spring Boot**, **Angular**, **PostgreSQL**, **Spring Security**, **JWT Authentication**, **Docker**, and **BDD Testing (Cucumber)**.
 
-This project allows users to register, log in securely, and manage their own tasks through a modern Angular interface connected to a RESTful Spring Boot backend.
+This project was developed as part of the Software Internship Mini Project to demonstrate backend development, frontend development, authentication, database integration, testing, DevOps, and clean software architecture.
 
 ---
 
@@ -14,7 +14,7 @@ This project allows users to register, log in securely, and manage their own tas
 - User Login
 - JWT Authentication
 - Password Encryption using BCrypt
-- Role-based User Entity
+- Secure REST APIs using Spring Security
 
 ---
 
@@ -27,13 +27,15 @@ This project allows users to register, log in securely, and manage their own tas
 - Delete Task
 - Search Tasks
 - Filter Tasks by Status
-- Dashboard with Statistics
+- Filter Tasks by Priority
+
+Each authenticated user can manage only their own tasks.
 
 ---
 
 ## Dashboard
 
-Displays
+The dashboard provides an overview of the user's tasks, including:
 
 - Total Tasks
 - Completed Tasks
@@ -43,51 +45,7 @@ Displays
 
 ---
 
-## Backend Features
-
-- Spring Boot REST API
-- Spring Security
-- JWT Authentication
-- Spring Data JPA
-- PostgreSQL
-- Validation
-- Exception Handling
-- Layered Architecture
-- DTO Pattern
-
----
-
-## Frontend Features
-
-- Angular 21
-- Angular Material
-- Reactive Forms
-- Routing
-- Standalone Components
-- Responsive UI
-
----
-
-## Testing
-
-BDD Testing using
-
-- Cucumber
-- JUnit
-
----
-
-## Docker Support
-
-Includes
-
-- Backend Dockerfile
-- Frontend Dockerfile
-- docker-compose.yml
-
----
-
-# 🛠️ Tech Stack
+# 🛠️ Technology Stack
 
 ## Backend
 
@@ -95,32 +53,122 @@ Includes
 - Spring Boot 4
 - Spring Security
 - Spring Data JPA
-- JWT
+- Hibernate
 - PostgreSQL
+- JWT
 - Maven
+
+---
 
 ## Frontend
 
 - Angular 21
 - Angular Material
 - TypeScript
-- HTML
-- CSS
+- HTML5
+- CSS3
+- Reactive Forms
+- Standalone Components
+
+---
 
 ## Testing
 
 - Cucumber
 - JUnit
 
-## Tools
+---
 
-- IntelliJ IDEA
-- VS Code
-- Postman
+## DevOps & Tools
+
 - Git
 - GitHub
-- Docker Desktop
+- GitHub Actions
+- Docker
+- Docker Compose
+- Postman
+- IntelliJ IDEA
+- Visual Studio Code
 - dbdiagram.io
+
+---
+
+# 🏗️ Architecture
+
+The application follows a layered architecture to ensure clean separation of responsibilities.
+
+```
+                    Angular Frontend
+                           │
+                    HTTP REST Requests
+                           │
+                           ▼
+                Spring Boot REST API
+                           │
+                  Spring Security (JWT)
+                           │
+                 Controller Layer
+                           │
+                   Service Layer
+                           │
+                 Repository Layer
+                           │
+                      PostgreSQL
+```
+
+The backend follows the standard:
+
+```
+Controller
+      ↓
+Service
+      ↓
+Repository
+      ↓
+Database
+```
+
+architecture to improve maintainability and scalability.
+
+---
+
+# 🎯 Design Patterns Used
+
+## Dependency Injection
+
+Spring Boot manages controllers, services, and repositories using Dependency Injection.
+
+---
+
+## Repository Pattern
+
+Spring Data JPA repositories abstract all database operations.
+
+---
+
+## DTO Pattern
+
+Request and response DTOs separate API models from persistence models.
+
+---
+
+## Singleton Pattern
+
+Spring Beans are managed as singleton instances by default.
+
+---
+
+# 📦 External Libraries
+
+| Library | Purpose |
+|----------|---------|
+| Spring Security | Authentication & Authorization |
+| JJWT | JWT Token Generation & Validation |
+| Spring Data JPA | ORM & Repository Layer |
+| PostgreSQL Driver | Database Connectivity |
+| Angular Material | UI Components |
+| Cucumber | BDD Testing |
+| JUnit | Unit & Integration Testing |
 
 ---
 
@@ -130,14 +178,33 @@ Includes
 Task-Management-System
 │
 ├── backend
+│   ├── src
+│   ├── pom.xml
+│   ├── Dockerfile
+│   ├── mvnw
+│   └── ...
 │
 ├── frontend
+│   ├── src
+│   ├── package.json
+│   ├── Dockerfile
+│   └── ...
 │
 ├── docs
+│   ├── erd.png
 │   └── screenshots
+│       ├── login.png
+│       ├── register.png
+│       ├── dashboard.png
+│       ├── tasks.png
+│       ├── create-task.png
+│       └── edit-task.png
+│
+├── .github
+│   └── workflows
 │
 ├── docker-compose.yml
-│
+├── .gitignore
 └── README.md
 ```
 
@@ -151,7 +218,7 @@ Task-Management-System
 
 ---
 
-# 🖼️ Screenshots
+# 🖼️ Application Screenshots
 
 ## Login
 
@@ -171,7 +238,7 @@ Task-Management-System
 
 ---
 
-## Tasks
+## Task List
 
 ![Tasks](docs/screenshots/tasks.png)
 
@@ -189,32 +256,18 @@ Task-Management-System
 
 ---
 
-# 🧪 BDD Testing
-
-The project includes Cucumber feature files covering
-
-- User Authentication
-- Task CRUD Operations
-
-Feature files are located under
-
-```
-src/test/resources/features
-```
-
----
-
-# 🔐 Authentication
+# 🔐 Authentication Flow
 
 Authentication is implemented using JWT.
 
-Workflow
+Workflow:
 
-1. Register User
-2. Login
-3. Receive JWT Token
-4. Send JWT Token in Authorization Header
-5. Access Protected APIs
+1. User registers an account.
+2. User logs in.
+3. Backend generates a JWT token.
+4. Frontend stores the token.
+5. Token is sent with every protected request.
+6. Spring Security validates the token before granting access.
 
 ---
 
@@ -222,48 +275,69 @@ Workflow
 
 ## Authentication
 
-```
-POST /api/auth/register
-POST /api/auth/login
-```
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate user |
+
+---
 
 ## Tasks
 
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | `/api/tasks` | Get all tasks |
+| GET | `/api/tasks/{id}` | Get task by ID |
+| POST | `/api/tasks` | Create task |
+| PUT | `/api/tasks/{id}` | Update task |
+| DELETE | `/api/tasks/{id}` | Delete task |
+
+---
+
+# 🧪 BDD Testing
+
+The backend was developed following the BDD approach using **Cucumber**.
+
+Feature files include scenarios for:
+
+- User Authentication
+- Task CRUD Operations
+
+Location:
+
 ```
-GET    /api/tasks
-GET    /api/tasks/{id}
-POST   /api/tasks
-PUT    /api/tasks/{id}
-DELETE /api/tasks/{id}
+backend/src/test/resources/features
 ```
 
 ---
 
 # 🐳 Docker
 
-The project includes Docker support.
+Docker support is included in this project.
 
-Files included
+Files provided:
 
 - backend/Dockerfile
 - frontend/Dockerfile
 - docker-compose.yml
 
-Build
+Build:
 
 ```bash
 docker compose build
 ```
 
-Run
+Run:
 
 ```bash
 docker compose up
 ```
 
+
+
 ---
 
-# ⚙️ Running Locally
+# ⚙️ Running the Project
 
 ## Backend
 
@@ -278,6 +352,12 @@ or
 mvn spring-boot:run
 ```
 
+Backend URL:
+
+```
+http://localhost:8080
+```
+
 ---
 
 ## Frontend
@@ -288,16 +368,10 @@ npm install
 npm start
 ```
 
-Frontend
+Frontend URL:
 
 ```
 http://localhost:4200
-```
-
-Backend
-
-```
-http://localhost:8080
 ```
 
 ---
@@ -311,16 +385,24 @@ http://localhost:8080
 - Due Date Notifications
 - Admin Dashboard
 - Dark / Light Theme
+- Task Sorting
+- User Profile Management
 
 ---
 
 # 👨‍💻 Author
 
-Ahmed Elkhawaga
+**Ahmed Elkhawaga**
 
 Computer Engineering Student
 
-Arab academy for science and technology
+Arab Academy for Science, Technology & Maritime Transport (AASTMT)
 
 GitHub:
 https://github.com/ahmedelkhawaga174
+
+---
+
+# 📄 License
+
+This project was developed for educational purposes as part of the Software Internship at Orange Innovation.
