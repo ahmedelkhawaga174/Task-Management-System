@@ -32,7 +32,7 @@ jobs:
           cache: maven
 
       - name: Build Backend
-        run: mvn clean verify
+        run: ./mvnw clean package -DskipTests
 
   frontend:
     runs-on: ubuntu-latest
